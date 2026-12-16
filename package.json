@@ -6,9 +6,9 @@
   "main": "index.js",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "npm test && vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "node --test tests/academy.test.js"
   },
   "dependencies": {
     "gsap": "^3.12.2",

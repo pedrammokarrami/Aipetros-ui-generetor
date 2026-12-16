@@ -1,5 +1,19 @@
 # PETROS UIX Maker — Architecture Documentation
 
+## Phase 1.1: Active Barcelona academy implementation
+
+`src/index.js` mounts `src/ui/broadcast/studio.js`; the Phase 1 scaffold below is historical and is not shipped as the app's entry point. The new application intentionally covers one lesson (EA Sports FC 25, Barcelona-inspired tactics). It does not infer new lesson text or generate code. The game detector and weighted intent classifier select the academy and an initial tactical phase or controller drill from curated content.
+
+`uix-maker/engine/academy.js` is an async event source, independent of the DOM. It emits understanding and layout first, then the hero block; starts a video lookup and a dynamic import of the coaching module concurrently; yields the pitch, visual references, analysis, controller and citations as the module resolves; and finishes after the provider settles. The independently delivered video block can arrive before or after the coaching blocks. The renderer reserves every slot and fills them individually. It aborts superseded runs and renders available coaching without waiting for video. There are no artificial progress delays or server events in 1.1.
+
+`uix-maker/engine/schema.js` validates layout slots and the four mandatory pillars, checks catalog props, bounds, allowed URL hosts and pitch player references; `assertBlock` additionally binds each component to its known slot. The studio validates again before its allowlisted component dispatch. User text is used as text or query data; the active renderers use DOM text nodes and explicit SVG elements, never generated HTML/JS. YouTube iframes are constructed from validated IDs on user selection only.
+
+`pitch.js` uses a GSAP timeline for movement, sequential passing lines, and the ball; pause/resume/reset operate on that timeline, and reduced motion shows the final state immediately. A separate studio timeline animates the first editorial section. Diagram counts come from vetted illustrative data, not telemetry. `controller.js` uses independent SVG layouts with Classic PlayStation and Xbox labels and drill highlights. `uix-maker/adapters/video.js` is a same-origin adapter contract; it is deliberately disconnected by default.
+
+See [Phase 1.1 integration](INTEGRATION.md) and [build/browser evidence](phase-1.1-qa.md). The earlier Phase 1 design notes and status correction are preserved below for context.
+
+## Historical: Phase 1 intended design
+
 ## System Overview
 
 PETROS UIX Maker is a client-side generative UI engine that transforms user requests into dynamically generated, visually unique, animated educational experiences.
@@ -489,4 +503,4 @@ Only approved section types can render:
 
 **Documentation Version**: Phase 1 MVP  
 **Last Updated**: 2026-12-16  
-**Status**: Implementation Complete
+**Status**: Describes the intended design. Much of it is not implemented; see INTEGRATION.md for what actually runs.

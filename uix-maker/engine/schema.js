@@ -33,7 +33,7 @@ export const ALLOWED_HOSTS = [
   'upload.wikimedia.org', 'commons.wikimedia.org', 'en.wikipedia.org', 'creativecommons.org',
   'www.rockstargames.com', 'www.ea.com', 'playvalorant.com', 'www.ageofempires.com',
   'forza.net', 'www.minecraft.net', 'minecraft.wiki', 'www.bandainamcoent.com',
-  'civilization.2k.com', 'www.flightsimulator.com',
+  'civilization.2k.com', 'www.flightsimulator.com', 'www.fifplay.com',
 ];
 
 const str = (max = 400) => ({ type: 'string', max });
@@ -71,6 +71,12 @@ export const CATALOG = {
     areas: opt(arr(obj({ label: str(60), x: pct(), y: pct(), w: pct(), h: pct(), kind: opt(str(20)) }), 12)),
     series: opt(obj({ label: str(60), unit: str(12), values: arr(num(0, 1000), 64) })),
     recipes: opt(arr(obj({ name: str(40), cells: arr(str(24), 9), output: str(40), note: opt(str(200)) }), 8)),
+    patterns: opt(arr(obj({
+      title: str(60), cue: str(350),
+      moves: arr(obj({ id: str(20), x: pct(), y: pct() }), 24),
+      passes: arr(obj({ from: str(20), to: str(20) }), 8),
+      zone: obj({ x: pct(), y: pct(), w: pct(), h: pct(), label: str(50) }),
+    }), 8)),
   }),
 
   Timeline: obj({
@@ -136,7 +142,7 @@ export const CATALOG = {
     primary: oneOf('pad', 'kbm'),
     platforms: arr(oneOf(...PLATFORMS), 4),
     note: str(400),
-    bindings: arr(obj({ action: str(60), pad: opt(arr(padChord(), 4)), kbm: opt(arr(keyChord(), 4)) }), 24),
+    bindings: arr(obj({ action: str(100), pad: opt(arr(padChord(), 4)), kbm: opt(arr(keyChord(), 4)) }), 24),
     combos: arr(obj({ name: str(60), note: str(200), pad: opt(arr(padChord(), 6)), kbm: opt(arr(keyChord(), 6)) }), 8),
     exercises: arr(obj({ name: str(60), goal: str(200), pad: opt(arr(padChord(), 8)), kbm: opt(arr(keyChord(), 8)) }), 6),
   }),
@@ -160,7 +166,7 @@ export function isSafeUrl(value) {
   if (typeof value !== 'string' || value.length > 2048) return false;
   let u;
   try { u = new URL(value); } catch { return false; }
-  return u.protocol === 'https:' && !u.username && !u.password && ALLOWED_HOSTS.includes(u.hostname);
+  return u.protocol === 'https:' && !u.username && !u.password && !u.port && ALLOWED_HOSTS.includes(u.hostname);
 }
 
 function check(s, v, p, errors) {
@@ -203,8 +209,8 @@ function check(s, v, p, errors) {
       return;
     case 'object':
       if (typeof v !== 'object' || Array.isArray(v)) { errors.push(`${p}: expected object`); return; }
-      for (const k of Object.keys(v)) if (!(k in s.shape)) errors.push(`${p}.${k}: not allowed`);
-      for (const [k, sub] of Object.entries(s.shape)) check(sub, v[k], `${p}.${k}`, errors);
+      for (const k of Object.keys(v)) if (!Object.hasOwn(s.shape, k)) errors.push(`${p}.${k}: not allowed`);
+      for (const [k, sub] of Object.entries(s.shape)) check(sub, Object.hasOwn(v, k) ? v[k] : undefined, `${p}.${k}`, errors);
       return;
     default:
       errors.push(`${p}: unknown schema type`);
@@ -216,9 +222,18 @@ export function validateBlock(block) {
   const errors = [];
   if (!block || typeof block !== 'object') return ['block: expected object'];
   if (typeof block.id !== 'string' || !/^[a-z0-9-]{1,40}$/.test(block.id)) errors.push('id: invalid');
+  if (typeof block.component !== 'string' || !Object.hasOwn(CATALOG, block.component)) return [...errors, 'component: not in the catalog'];
   const schema = CATALOG[block.component];
-  if (!schema) return [...errors, `component: "${String(block.component).slice(0, 40)}" is not in the catalog`];
   check(schema, block.props, 'props', errors);
+  if (errors.length === 0 && block.component === 'Diagram' && block.props.patterns) {
+    const nodes = block.props.nodes ?? [];
+    const ids = new Set(nodes.map(({ id }) => id));
+    if (ids.size !== nodes.length || !nodes.length || !block.props.patterns.length) errors.push('props: missing or duplicate pitch data');
+    for (const phase of block.props.patterns) {
+      if (phase.moves.some(({ id }) => !ids.has(id)) || phase.passes.some(({ from, to }) => !ids.has(from) || !ids.has(to) || from === to)) errors.push('props.patterns: invalid player reference');
+      if (phase.zone.x + phase.zone.w > 100 || phase.zone.y + phase.zone.h > 100) errors.push('props.patterns: zone exceeds pitch');
+    }
+  }
   return errors;
 }
 
@@ -227,11 +242,14 @@ export function validateLayout(layout) {
   const errors = [];
   if (!layout || !TEMPLATE_IDS.includes(layout.template)) errors.push('template: unknown');
   const slots = Array.isArray(layout?.slots) ? layout.slots : [];
+  const ids = new Set();
   for (const s of slots) {
-    if (!CATALOG[s.component]) errors.push(`slot ${s.id}: component not in catalog`);
+    if (!s || typeof s.id !== 'string' || !/^[a-z0-9-]{1,40}$/.test(s.id) || ids.has(s.id)) errors.push('slot: invalid or duplicate id');
+    else ids.add(s.id);
+    if (!s || typeof s.component !== 'string' || !Object.hasOwn(CATALOG, s.component)) errors.push('slot: component not in catalog');
   }
   for (const [letter, pillar] of Object.entries(PILLARS)) {
-    if (!slots.some((s) => s.pillar === letter && pillar.components.includes(s.component))) {
+    if (!slots.some((s) => s?.pillar === letter && pillar.components.includes(s.component))) {
       errors.push(`pillar ${letter} (${pillar.name}) has no slot`);
     }
   }

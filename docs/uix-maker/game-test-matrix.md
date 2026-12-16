@@ -1,8 +1,22 @@
 # PETROS UIX Maker — Game Test Matrix
 
+## Phase 1.1 — Barcelona reference lesson
+
+| Scenario | Scope | Result |
+|---|---|---|
+| EA Sports FC / Barcelona | Desktop 1280×800 and phone 393×852 | PASS for load, game recognition, template/layout, tactical playback, SVG player and controller interactions, lesson and responsive widths. Build gate passed. |
+| EA Sports FC / Barcelona | Video unavailable and retry | PASS for missing-provider handling, BLOCKED for live discovery and playback. |
+| EA Sports FC / Barcelona | Maps and imagery | PASS for the attributed archive and original interactive illustration; live map discovery was not implemented. |
+| EA Sports FC / Barcelona | Script errors | No app errors found in final desktop regression; initial phone run reported one generic cross-origin `Script error.` of unknown origin. |
+| Other seven games | Phase 1.1 | NOT RUN; not supported by the new entry point. |
+
+For measured logs, screenshots, schema tests and remaining blockers, see [Phase 1.1 verification](phase-1.1-qa.md).
+
+## Historical: original Phase 1 scaffold only
+
 Status legend: PASS (verified in a browser, evidence linked) · FAIL · BLOCKED (cannot be tested yet, reason given) · NOT RUN (not yet executed).
 
-**Current state: no scenario has been executed in a browser yet. Every row below is NOT RUN or BLOCKED.**
+**Current state: 1 of 8 scenarios run in a browser (EA Sports FC, phone viewport, on the preview). The others are NOT RUN.** Evidence for the EA Sports FC run: /scratchpad/screenshots/ea-sports-fc-run-final-academy-stage.jpg, plus a DOM check that returned 5 stages and 5 academy sections, genre `sports-broadcast` and objective "tutorial: Barcelona attacking tactics".
 An earlier draft of this file marked all eight games PASS before any test had been run; that draft was wrong and has been replaced.
 
 Requirements checked per game:
@@ -11,7 +25,7 @@ Requirements checked per game:
 | # | Game | Expected template | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
 |---|------|-------------------|---|---|---|---|---|---|---|---|---|----|----|
 | 1 | Red Dead Redemption 2 | cinematic-story | NOT RUN | NOT RUN | NOT RUN | NOT RUN | NOT RUN | BLOCKED | NOT RUN | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
-| 2 | EA Sports FC | sports-broadcast | NOT RUN | NOT RUN | NOT RUN | NOT RUN | NOT RUN | BLOCKED | NOT RUN | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
+| 2 | EA Sports FC | sports-broadcast | PASS | PASS | FAIL (shared generic theme) | FAIL (generic layout) | FAIL (CSS fade only) | BLOCKED | FAIL (placeholder image) | FAIL (generic text; intent read as "tutorial") | FAIL (generic table) | NOT RUN (phone only) | PASS (no blocking errors seen) |
 | 3 | Valorant | fps-shooter | NOT RUN | NOT RUN | NOT RUN | NOT RUN | NOT RUN | BLOCKED | NOT RUN | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
 | 4 | Age of Empires IV | tactical-strategy | NOT RUN | NOT RUN | NOT RUN | NOT RUN | NOT RUN | BLOCKED | NOT RUN | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
 | 5 | Forza Horizon 5 | racing-telemetry | NOT RUN | NOT RUN | NOT RUN | NOT RUN | NOT RUN | BLOCKED | NOT RUN | NOT RUN | NOT RUN | NOT RUN | NOT RUN |
