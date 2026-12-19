@@ -1,3 +1,3 @@
-import { mountAcademy } from './ui/broadcast/studio.js';
+import { mountLandingPage } from './ui/landing-page.js';
 
-mountAcademy(document.getElementById('app'));
+mountLandingPage(document.getElementById('app'));

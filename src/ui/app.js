@@ -26,21 +26,12 @@ export async function renderApp(appRoot, engine) {
             <textarea 
               id="user-request" 
               name="request"
-              placeholder="Example: Teach me the best Barcelona attacking tactics in EA Sports FC"
+              placeholder="Describe a game, platform and the task you want help with"
               rows="3"
             ></textarea>
           </div>
           <button type="submit" class="submit-btn">Generate Learning Experience</button>
         </form>
-        
-        <div class="quick-examples">
-          <p>Quick examples:</p>
-          <ul>
-            <li><button class="example-btn" data-request="How do I complete a story mission in Red Dead Redemption 2?">Red Dead 2 Mission Guide</button></li>
-            <li><button class="example-btn" data-request="Teach me Barcelona attacking tactics in EA Sports FC">EA Sports FC Tactics</button></li>
-            <li><button class="example-btn" data-request="How do I defend this map in Valorant?">Valorant Defense Strategy</button></li>
-          </ul>
-        </div>
       </div>
       
       <div id="generation-output" class="generation-output"></div>

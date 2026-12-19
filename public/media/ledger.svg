@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-labelledby="title desc">
+  <title id="title">Ledger monthly review illustration</title>
+  <desc id="desc">Stylised editorial illustration of a ledger sheet, rising columns and stacks of coins on a deep green ground.</desc>
+  <defs>
+    <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1f3028"/>
+      <stop offset="1" stop-color="#0e1714"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f7f2e2"/>
+      <stop offset="1" stop-color="#e8dec2"/>
+    </linearGradient>
+    <linearGradient id="coin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#efe2b6"/>
+      <stop offset="1" stop-color="#a89254"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#a68f52"/>
+      <stop offset="1" stop-color="#eee1b7"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#000000" flood-opacity="0.32"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#ground)"/>
+  <g opacity="0.24" stroke="#d7cda9" stroke-width="1">
+    <path d="M0 120H1200 M0 240H1200 M0 360H1200 M0 480H1200 M0 600H1200 M0 720H1200"/>
+    <path d="M100 0V800 M300 0V800 M500 0V800 M700 0V800 M900 0V800 M1100 0V800"/>
+  </g>
+
+  <g transform="translate(122 112) rotate(-2)" filter="url(#shadow)">
+    <rect width="560" height="600" rx="4" fill="url(#paper)"/>
+    <rect x="34" y="36" width="240" height="14" rx="2" fill="#253b30"/>
+    <rect x="34" y="64" width="150" height="7" rx="2" fill="#8c9c88"/>
+    <g fill="#b7c3af">
+      <rect x="34" y="112" width="70" height="6" rx="2"/>
+      <rect x="34" y="142" width="76" height="6" rx="2"/>
+      <rect x="34" y="172" width="56" height="6" rx="2"/>
+      <rect x="34" y="202" width="68" height="6" rx="2"/>
+      <rect x="34" y="232" width="62" height="6" rx="2"/>
+      <rect x="34" y="262" width="70" height="6" rx="2"/>
+      <rect x="34" y="292" width="58" height="6" rx="2"/>
+      <rect x="34" y="322" width="72" height="6" rx="2"/>
+      <rect x="34" y="352" width="64" height="6" rx="2"/>
+    </g>
+    <g fill="#31493b">
+      <rect x="352" y="112" width="92" height="6" rx="2"/>
+      <rect x="372" y="142" width="72" height="6" rx="2"/>
+      <rect x="388" y="172" width="56" height="6" rx="2"/>
+      <rect x="360" y="202" width="84" height="6" rx="2"/>
+      <rect x="380" y="232" width="64" height="6" rx="2"/>
+      <rect x="366" y="262" width="78" height="6" rx="2"/>
+      <rect x="390" y="292" width="54" height="6" rx="2"/>
+      <rect x="344" y="322" width="100" height="6" rx="2"/>
+      <rect x="370" y="352" width="74" height="6" rx="2"/>
+    </g>
+    <g stroke="#d6ceb4" stroke-width="1">
+      <path d="M34 132H526 M34 162H526 M34 192H526 M34 222H526 M34 252H526 M34 282H526 M34 312H526 M34 342H526 M34 372H526"/>
+    </g>
+    <rect x="34" y="422" width="492" height="1.5" fill="#d6ceb4"/>
+    <rect x="34" y="450" width="196" height="9" rx="2" fill="#253b30"/>
+    <rect x="392" y="448" width="134" height="12" rx="2" fill="#a89254"/>
+    <g stroke="#b5bfa9" stroke-width="1.4" fill="none">
+      <path d="M34 510H526 M34 552H526"/>
+    </g>
+    <path d="M34 510 L160 492 L286 502 L414 466 L526 480" fill="none" stroke="#57725e" stroke-width="3"/>
+    <circle cx="160" cy="492" r="5" fill="#57725e"/>
+    <circle cx="286" cy="502" r="5" fill="#57725e"/>
+    <circle cx="414" cy="466" r="5" fill="#57725e"/>
+    <circle cx="526" cy="480" r="5" fill="#57725e"/>
+  </g>
+
+  <g transform="translate(736 454)" filter="url(#shadow)">
+    <rect x="0" y="154" width="66" height="86" fill="url(#bar)" rx="3"/>
+    <rect x="86" y="120" width="66" height="120" fill="url(#bar)" rx="3"/>
+    <rect x="172" y="78" width="66" height="162" fill="url(#bar)" rx="3"/>
+    <rect x="258" y="24" width="66" height="216" fill="url(#bar)" rx="3"/>
+    <path d="M12 138 L98 104 L184 62 L270 8" fill="none" stroke="#e6d9ab" stroke-width="5" stroke-linecap="round"/>
+    <path d="M270 8 L244 10 M270 8 L267 34" fill="none" stroke="#e6d9ab" stroke-width="5" stroke-linecap="round"/>
+    <rect x="0" y="242" width="344" height="3" fill="#62745f"/>
+  </g>
+
+  <g filter="url(#shadow)">
+    <g transform="translate(852 582)">
+      <ellipse cx="64" cy="148" rx="74" ry="20" fill="#0a120f" opacity="0.45"/>
+      <g fill="url(#coin)" stroke="#8f7a42" stroke-width="2">
+        <ellipse cx="30" cy="130" rx="42" ry="14"/><rect x="-12" y="112" width="84" height="18" fill="url(#coin)"/><ellipse cx="30" cy="112" rx="42" ry="14"/>
+        <ellipse cx="30" cy="104" rx="42" ry="14"/><rect x="-12" y="86" width="84" height="18" fill="url(#coin)"/><ellipse cx="30" cy="86" rx="42" ry="14"/>
+        <ellipse cx="30" cy="78" rx="42" ry="14"/><rect x="-12" y="60" width="84" height="18" fill="url(#coin)"/><ellipse cx="30" cy="60" rx="42" ry="14"/>
+        <ellipse cx="30" cy="52" rx="42" ry="14"/>
+      </g>
+      <g fill="url(#coin)" stroke="#8f7a42" stroke-width="2">
+        <ellipse cx="118" cy="138" rx="36" ry="12"/><rect x="82" y="122" width="72" height="16" fill="url(#coin)"/><ellipse cx="118" cy="122" rx="36" ry="12"/>
+        <ellipse cx="118" cy="114" rx="36" ry="12"/><rect x="82" y="98" width="72" height="16" fill="url(#coin)"/><ellipse cx="118" cy="98" rx="36" ry="12"/>
+        <ellipse cx="118" cy="90" rx="36" ry="12"/>
+      </g>
+    </g>
+  </g>
+
+  <g fill="none" stroke="#d9cda6" stroke-width="2" opacity="0.62">
+    <circle cx="252" cy="112" r="54"/>
+    <path d="M252 58 A54 54 0 0 1 298 90"/>
+    <path d="M252 76 V112 L278 126"/>
+  </g>
+  <g fill="#d9cda6">
+    <circle cx="252" cy="112" r="6"/>
+  </g>
+
+  <g transform="translate(720 94)" opacity="0.9">
+    <rect x="0" y="0" width="358" height="74" rx="4" fill="#253b30" stroke="#5b7463"/>
+    <rect x="20" y="21" width="112" height="8" rx="2" fill="#d9cda6"/>
+    <rect x="20" y="40" width="182" height="5" rx="2" fill="#8b9c8a"/>
+    <rect x="282" y="21" width="56" height="30" rx="3" fill="#d0c18d"/>
+  </g>
+</svg>

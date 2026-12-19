@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-labelledby="title desc">
+  <title id="title">Coastline at golden hour</title>
+  <desc id="desc">Stylised illustration of a Mediterranean cove with a headland, small boats and whitewashed houses under a low sun.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7d7af"/>
+      <stop offset="0.48" stop-color="#f1a27e"/>
+      <stop offset="1" stop-color="#d36f5c"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#578d92"/>
+      <stop offset="0.6" stop-color="#2b5f6b"/>
+      <stop offset="1" stop-color="#143c4a"/>
+    </linearGradient>
+    <linearGradient id="cliff" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2d4d50"/>
+      <stop offset="1" stop-color="#162f39"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fff3cd" stop-opacity="0.9"/>
+      <stop offset="0.5" stop-color="#ffd39e" stop-opacity="0.4"/>
+      <stop offset="1" stop-color="#ffbf94" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sand" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c69971"/>
+      <stop offset="1" stop-color="#e6bc8f"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <circle cx="850" cy="248" r="190" fill="url(#sunGlow)"/>
+  <circle cx="850" cy="248" r="62" fill="#fff1c4"/>
+
+  <path d="M0 324 C160 310 280 346 420 330 C540 316 630 282 760 312 C900 344 1020 326 1200 288 L1200 800 L0 800Z" fill="url(#sea)"/>
+  <g opacity="0.38" fill="#ffd6a5">
+    <rect x="808" y="340" width="84" height="5" rx="2.5"/>
+    <rect x="776" y="360" width="148" height="5" rx="2.5"/>
+    <rect x="796" y="382" width="108" height="4" rx="2"/>
+    <rect x="752" y="406" width="188" height="4" rx="2"/>
+    <rect x="804" y="434" width="88" height="3" rx="1.5"/>
+  </g>
+
+  <path d="M0 322 L0 800 L0 800 L0 800Z" fill="none"/>
+  <path d="M0 258 C110 242 208 276 292 318 C372 358 414 420 452 480 C494 546 530 610 596 696 L618 800 L0 800Z" fill="url(#cliff)"/>
+  <path d="M0 258 C110 242 208 276 292 318 C372 358 414 420 452 480 C494 546 530 610 596 696 L618 800 L0 800Z" fill="#f4d7ad" opacity="0.12"/>
+  <path d="M1200 270 C1116 270 1040 296 974 342 C900 394 864 460 830 536 C794 616 760 708 704 800 L1200 800Z" fill="url(#cliff)"/>
+  <path d="M1200 270 C1116 270 1040 296 974 342 C900 394 864 460 830 536 C794 616 760 708 704 800 L1200 800Z" fill="#ffd8a8" opacity="0.1"/>
+
+  <g fill="#f6ebd9">
+    <rect x="104" y="330" width="60" height="40"/>
+    <rect x="170" y="304" width="78" height="64"/>
+    <rect x="262" y="352" width="50" height="40"/>
+    <rect x="88" y="298" width="42" height="30"/>
+  </g>
+  <g fill="#b4533d">
+    <path d="M98 330 L134 300 L170 330Z"/>
+    <path d="M162 304 L209 270 L256 304Z"/>
+    <path d="M254 352 L287 328 L320 352Z"/>
+    <path d="M82 298 L109 278 L136 298Z"/>
+  </g>
+  <g fill="#45352f">
+    <rect x="132" y="344" width="10" height="16"/>
+    <rect x="196" y="328" width="14" height="24"/>
+    <rect x="226" y="328" width="10" height="18"/>
+    <rect x="282" y="366" width="10" height="14"/>
+  </g>
+
+  <g fill="#f4e4cb">
+    <path d="M954 360 L1014 360 L1006 406 L962 406Z"/>
+    <path d="M1030 344 L1094 344 L1088 398 L1036 398Z"/>
+    <path d="M1116 322 L1182 322 L1174 378 L1122 378Z"/>
+    <path d="M982 418 L1044 418 L1038 466 L988 466Z"/>
+  </g>
+  <g fill="#e2906a">
+    <path d="M948 360 L984 326 L1020 360Z"/>
+    <path d="M1024 344 L1062 310 L1100 344Z"/>
+    <path d="M1110 322 L1148 286 L1186 322Z"/>
+    <path d="M976 418 L1012 386 L1048 418Z"/>
+  </g>
+  <g fill="#4b3b34">
+    <rect x="976" y="372" width="10" height="14"/>
+    <rect x="992" y="372" width="10" height="14"/>
+    <rect x="1058" y="358" width="10" height="14"/>
+    <rect x="1074" y="358" width="10" height="14"/>
+    <rect x="1144" y="338" width="10" height="14"/>
+    <rect x="1160" y="338" width="10" height="14"/>
+  </g>
+
+  <path d="M0 704 C158 676 292 692 438 710 C594 730 734 730 884 706 C1014 686 1114 680 1200 696 L1200 800 L0 800Z" fill="url(#sand)"/>
+  <g fill="#7c644d" opacity="0.28">
+    <ellipse cx="216" cy="742" rx="120" ry="10"/>
+    <ellipse cx="922" cy="742" rx="152" ry="12"/>
+  </g>
+
+  <g transform="translate(650 542)">
+    <path d="M0 44 L124 44 L104 70 L18 70Z" fill="#f3e4cc"/>
+    <path d="M58 44 L58 0 L112 38Z" fill="#fff1d9"/>
+    <path d="M58 0 L58 44" stroke="#254753" stroke-width="3"/>
+    <path d="M-2 72 C35 82 90 82 128 72" fill="none" stroke="#163e4b" stroke-width="3" opacity="0.55"/>
+  </g>
+  <g transform="translate(780 580) scale(0.64)">
+    <path d="M0 44 L124 44 L104 70 L18 70Z" fill="#f3e4cc"/>
+    <path d="M58 44 L58 0 L112 38Z" fill="#e8d3b4"/>
+    <path d="M-2 72 C35 82 90 82 128 72" fill="none" stroke="#163e4b" stroke-width="4" opacity="0.4"/>
+  </g>
+
+  <g transform="translate(752 268)" fill="#7b3e34" opacity="0.64">
+    <path d="M0 14 Q10 4 23 10 Q31 2 44 10 Q55 5 63 15 Q38 25 0 14Z"/>
+    <path d="M28 4 Q42 -5 55 3 Q43 3 36 12Z"/>
+  </g>
+  <g transform="translate(600 310)" fill="#7b3e34" opacity="0.46">
+    <path d="M0 10 Q14 1 28 8 Q42 2 55 12 Q26 19 0 10Z"/>
+  </g>
+
+  <path d="M0 618 C170 640 292 616 420 578" fill="none" stroke="#f4e2c5" stroke-width="2" opacity="0.36"/>
+  <path d="M1200 612 C1092 646 986 652 884 636" fill="none" stroke="#f4e2c5" stroke-width="2" opacity="0.32"/>
+</svg>

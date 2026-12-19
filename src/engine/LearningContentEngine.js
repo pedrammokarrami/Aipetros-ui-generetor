@@ -1,65 +1,32 @@
-/**
- * Learning Content Engine
- * 
- * Generates structured educational content including:
- * - Game analysis and overview
- * - Step-by-step instructions
- * - Control training
- * - Common mistakes
- * - Advanced tips
- */
+// Generic learning-content composer.
+//
+// The engine only knows HOW to arrange an overview, video collection, map
+// collection, analysis and control-training section. Game facts, descriptions,
+// strategies and steps are supplied by API metadata; when none is available
+// every section shows the explicit unavailable state.
 
-const GAME_KNOWLEDGE = {
-  'EA Sports FC': {
-    mechanics: 'Football/Soccer simulation with squad building and tactical gameplay',
-    controlScheme: 'controller',
-    difficulty: 'intermediate',
-    topics: ['tactics', 'formation', 'player positioning', 'passing', 'shooting'],
-  },
-  'Valorant': {
-    mechanics: '5v5 tactical shooter with abilities and economy system',
-    controlScheme: 'keyboard-mouse',
-    difficulty: 'intermediate',
-    topics: ['positioning', 'map control', 'ability usage', 'teamwork', 'economy'],
-  },
-  'Red Dead Redemption 2': {
-    mechanics: 'Open-world action-adventure with cinematic narrative',
-    controlScheme: 'controller',
-    difficulty: 'beginner',
-    topics: ['mission objectives', 'stealth', 'combat', 'exploration', 'story'],
-  },
-};
+import { UNAVAILABLE_MESSAGE } from '../api/gaming-service.js';
 
 export class LearningContentEngine {
-  constructor() {
-    this.gameKnowledge = GAME_KNOWLEDGE;
+  constructor({ api = null } = {}) {
+    this.api = api;
   }
 
-  /**
-   * Generate comprehensive educational content
-   */
-  async generate(gameName, intent, resources) {
-    const gameInfo = this.gameKnowledge[gameName] || this._getDefaultGameInfo(gameName);
-
-    // Build the four mandatory educational pillars
-    const content = {
+  async generate(gameName, intent, resources = {}, gameInfo = null) {
+    const info = gameInfo ?? {};
+    return {
       gameName,
       intent,
       sections: [
-        this._buildOverviewSection(gameName, gameInfo, intent),
-        this._buildVideoSection(resources.videos),
-        this._buildMapSection(resources.maps),
-        this._buildAnalysisSection(gameName, gameInfo, intent),
-        this._buildControlTrainingSection(gameInfo, intent),
+        this._buildOverviewSection(gameName, info, intent),
+        this._buildVideoSection(resources.videos ?? []),
+        this._buildMapSection(resources.maps ?? []),
+        this._buildAnalysisSection(gameName, info, intent),
+        this._buildControlTrainingSection(info, intent),
       ],
     };
-
-    return content;
   }
 
-  /**
-   * PILLAR 1: Overview and Introduction
-   */
   _buildOverviewSection(gameName, gameInfo, intent) {
     return {
       id: 'overview',
@@ -68,17 +35,15 @@ export class LearningContentEngine {
       pillar: 'A',
       content: {
         game: gameName,
-        objective: intent.objective,
-        gameType: gameInfo.mechanics,
-        difficulty: gameInfo.difficulty,
-        timeEstimate: '20-30 minutes',
+        objective: intent?.objective ?? '',
+        gameType: gameInfo.shortDescription ?? gameInfo.genres?.join(', ') ?? UNAVAILABLE_MESSAGE,
+        difficulty: 'Not supplied by provider',
+        timeEstimate: null,
+        available: Boolean(gameInfo.shortDescription),
       },
     };
   }
 
-  /**
-   * PILLAR 2: Video Discovery and Playback
-   */
   _buildVideoSection(videos) {
     return {
       id: 'videos',
@@ -87,21 +52,14 @@ export class LearningContentEngine {
       pillar: 'B',
       content: {
         videos: videos.length > 0 ? videos : [
-          {
-            id: 'placeholder-vid',
-            title: 'Video resources not currently available',
-            status: 'unavailable',
-          }
+          { id: 'video-unavailable', title: UNAVAILABLE_MESSAGE, status: 'unavailable' },
         ],
-        primaryVideo: videos[0] || null,
+        primaryVideo: videos[0] ?? null,
         alternateVideos: videos.slice(1),
       },
     };
   }
 
-  /**
-   * PILLAR 3: Maps and Visual Resources
-   */
   _buildMapSection(maps) {
     return {
       id: 'maps',
@@ -110,20 +68,13 @@ export class LearningContentEngine {
       pillar: 'C',
       content: {
         maps: maps.length > 0 ? maps : [
-          {
-            id: 'placeholder-map',
-            title: 'Map resources not currently available',
-            status: 'unavailable',
-          }
+          { id: 'map-unavailable', title: UNAVAILABLE_MESSAGE, status: 'unavailable' },
         ],
-        primaryMap: maps[0] || null,
+        primaryMap: maps[0] ?? null,
       },
     };
   }
 
-  /**
-   * PILLAR 4: Professional Game Analysis
-   */
   _buildAnalysisSection(gameName, gameInfo, intent) {
     return {
       id: 'analysis',
@@ -131,20 +82,25 @@ export class LearningContentEngine {
       type: 'analysis',
       pillar: 'D',
       content: {
-        overview: `Master ${intent.topic} in ${gameName}`,
-        explanation: this._generateExplanation(gameName, intent),
-        strategy: this._generateStrategy(gameName, intent),
-        stepByStep: this._generateSteps(gameName, intent),
-        commonMistakes: this._generateMistakes(gameName, intent),
-        advancedTips: this._generateAdvancedTips(gameName, intent),
-        difficulty: gameInfo.difficulty,
+        overview: intent?.objective ?? '',
+        explanation: gameInfo.shortDescription ?? UNAVAILABLE_MESSAGE,
+        strategy: {
+          primary: intent?.topic ? `Focus on ${intent.topic} fundamentals first.` : UNAVAILABLE_MESSAGE,
+          secondary: 'Practice consistently and compare logged results.',
+          tertiary: 'Check provider references for verified techniques.',
+        },
+        stepByStep: [
+          { step: 1, title: 'Read the provider briefing', description: gameInfo.shortDescription ?? UNAVAILABLE_MESSAGE },
+          { step: 2, title: 'Collect provider references', description: 'Use the source links and media supplied by connected providers.' },
+          { step: 3, title: 'Practise and log results', description: 'Record the result of each drill in the workspace.' },
+        ],
+        commonMistakes: [],
+        advancedTips: [],
+        available: Boolean(gameInfo.shortDescription),
       },
     };
   }
 
-  /**
-   * PILLAR 5: Interactive Control Training
-   */
   _buildControlTrainingSection(gameInfo, intent) {
     return {
       id: 'controls',
@@ -152,166 +108,12 @@ export class LearningContentEngine {
       type: 'control-guide',
       pillar: 'E',
       content: {
-        controlScheme: gameInfo.controlScheme,
-        basicControls: this._generateBasicControls(gameInfo),
-        advancedInputs: this._generateAdvancedInputs(gameInfo, intent),
-        practiceExercises: this._generatePracticeExercises(intent),
+        controlScheme: gameInfo.controllerSupport?.categories?.join(', ') ?? 'Not supplied by provider',
+        basicControls: [],
+        advancedInputs: [],
+        practiceExercises: intent?.topic ? [{ label: intent.topic, status: 'provider-data-required' }] : [],
+        available: Boolean(gameInfo.controllerSupport),
       },
-    };
-  }
-
-  /**
-   * Generate explanation for the learning objective
-   */
-  _generateExplanation(gameName, intent) {
-    const explanations = {
-      'EA Sports FC': {
-        'barcelona tactics': `Barcelona's attacking formation in EA Sports FC is built around quick passing, wing-based play, and central support. The 4-3-3 formation provides defensive stability while enabling fluid attacking movements.`,
-        'defensive strategy': `Strong defensive positioning requires understanding your formation's shape, player chemistry, and tactical adjustments.`,
-      },
-      'Valorant': {
-        'defensive strategy': `Defensive setups in Valorant revolve around site control, information gathering, and efficient ability usage to slow enemy advance.`,
-      },
-    };
-
-    const gameExplanations = explanations[gameName] || {};
-    return gameExplanations[intent.topic] || `Learn advanced techniques for: ${intent.topic}`;
-  }
-
-  /**
-   * Generate recommended strategy
-   */
-  _generateStrategy(gameName, intent) {
-    return {
-      primary: `Focus on ${intent.topic} fundamentals first`,
-      secondary: 'Practice consistently in various scenarios',
-      tertiary: 'Watch professional players to refine techniques',
-    };
-  }
-
-  /**
-   * Generate step-by-step instructions
-   */
-  _generateSteps(gameName, intent) {
-    return [
-      {
-        step: 1,
-        title: 'Understand the Basics',
-        description: 'Learn core mechanics and positioning',
-      },
-      {
-        step: 2,
-        title: 'Practice with Setups',
-        description: `Apply recommended setup for ${intent.topic}`,
-      },
-      {
-        step: 3,
-        title: 'Execute in Game',
-        description: 'Implement during actual gameplay',
-      },
-      {
-        step: 4,
-        title: 'Refine and Master',
-        description: 'Make adjustments based on opponent response',
-      },
-    ];
-  }
-
-  /**
-   * Generate common mistakes
-   */
-  _generateMistakes(gameName, intent) {
-    return [
-      {
-        mistake: 'Rushing the execution',
-        fix: 'Take time to set up properly before engaging',
-      },
-      {
-        mistake: 'Not adapting to opponents',
-        fix: 'Observe opponent tactics and adjust your strategy',
-      },
-      {
-        mistake: 'Poor positioning',
-        fix: 'Review positioning guides and practice awareness',
-      },
-    ];
-  }
-
-  /**
-   * Generate advanced tips
-   */
-  _generateAdvancedTips(gameName, intent) {
-    return [
-      `Master the nuances of timing when executing ${intent.topic}`,
-      `Study professional players to understand advanced variations`,
-      `Learn to combine multiple techniques for unpredictable gameplay`,
-      `Practice under pressure to build muscle memory`,
-    ];
-  }
-
-  /**
-   * Generate basic control information
-   */
-  _generateBasicControls(gameInfo) {
-    if (gameInfo.controlScheme === 'controller') {
-      return [
-        { input: 'L Stick', action: 'Player Movement' },
-        { input: 'R Stick', action: 'Camera Control' },
-        { input: 'A / Cross', action: 'Pass / Confirm' },
-        { input: 'B / Circle', action: 'Shoot / Cancel' },
-      ];
-    } else if (gameInfo.controlScheme === 'keyboard-mouse') {
-      return [
-        { input: 'W/A/S/D', action: 'Movement' },
-        { input: 'Mouse', action: 'Aim' },
-        { input: 'LMB', action: 'Attack / Fire' },
-        { input: 'E', action: 'Ability 1' },
-      ];
-    }
-    return [];
-  }
-
-  /**
-   * Generate advanced input combinations
-   */
-  _generateAdvancedInputs(gameInfo, intent) {
-    return [
-      {
-        combination: gameInfo.controlScheme === 'controller' ? 'L Trigger + Y' : 'Shift + Q',
-        effect: 'Execute advanced technique',
-      },
-    ];
-  }
-
-  /**
-   * Generate practice exercises
-   */
-  _generatePracticeExercises(intent) {
-    return [
-      {
-        exercise: `Practice ${intent.topic} in Training Mode`,
-        duration: '10 minutes',
-      },
-      {
-        exercise: 'Execute against AI opponents',
-        duration: '15 minutes',
-      },
-      {
-        exercise: 'Apply in competitive matches',
-        duration: 'Ongoing',
-      },
-    ];
-  }
-
-  /**
-   * Default game info if not in knowledge base
-   */
-  _getDefaultGameInfo(gameName) {
-    return {
-      mechanics: `${gameName} gameplay mechanics`,
-      controlScheme: 'controller',
-      difficulty: 'intermediate',
-      topics: ['general strategy', 'mechanics', 'controls'],
     };
   }
 }

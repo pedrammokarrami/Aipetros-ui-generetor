@@ -1,0 +1,147 @@
+{
+  "id": "dualsense-xray-demo",
+  "status": "demonstration-only",
+  "notice": "Demonstration data created for the DualSense X-Ray integration prototype. These are illustrative menu actions, not game-specific bindings, not verified in any game and not sourced from a game publisher.",
+  "flow": "game -> controlProfile -> device -> button mapping -> 3D device model -> X-Ray visualization",
+  "game": {
+    "id": "demo-navigation",
+    "label": "Demo Navigation",
+    "mode": "illustrative menu walkthrough"
+  },
+  "controlProfiles": [
+    {
+      "id": "demo-standard",
+      "label": "Demo standard profile",
+      "game": "demo-navigation",
+      "device": "dualsense",
+      "actions": [
+        {
+          "id": "confirm",
+          "label": "Confirm",
+          "description": "Illustrative demo action: accept the highlighted item in a demonstration menu.",
+          "inputs": ["cross"]
+        },
+        {
+          "id": "back",
+          "label": "Back",
+          "description": "Illustrative demo action: return to the previous demonstration screen.",
+          "inputs": ["circle"]
+        },
+        {
+          "id": "use",
+          "label": "Use item",
+          "description": "Illustrative demo action: use the item under the demo selection.",
+          "inputs": ["square"]
+        },
+        {
+          "id": "quick-actions",
+          "label": "Quick actions",
+          "description": "Illustrative demo action: open the demonstration quick-action list.",
+          "inputs": ["triangle"]
+        },
+        {
+          "id": "move-up",
+          "label": "Move selection up",
+          "description": "Illustrative demo action: move the menu selection one row up.",
+          "inputs": ["dpadUp"]
+        },
+        {
+          "id": "move-down",
+          "label": "Move selection down",
+          "description": "Illustrative demo action: move the menu selection one row down.",
+          "inputs": ["dpadDown"]
+        },
+        {
+          "id": "move-left",
+          "label": "Move selection left",
+          "description": "Illustrative demo action: move the menu selection one column left.",
+          "inputs": ["dpadLeft"]
+        },
+        {
+          "id": "move-right",
+          "label": "Move selection right",
+          "description": "Illustrative demo action: move the menu selection one column right.",
+          "inputs": ["dpadRight"]
+        },
+        {
+          "id": "pause",
+          "label": "Pause menu",
+          "description": "Illustrative demo action: open the demonstration pause menu.",
+          "inputs": ["options"]
+        },
+        {
+          "id": "capture",
+          "label": "Capture / share",
+          "description": "Illustrative demo action: open the demonstration capture panel.",
+          "inputs": ["create"]
+        },
+        {
+          "id": "guide",
+          "label": "Open guide",
+          "description": "Illustrative demo action: open the demonstration guide overlay.",
+          "inputs": ["ps"]
+        },
+        {
+          "id": "left-trigger",
+          "label": "Left trigger action",
+          "description": "Illustrative demo action mapped to the left trigger for this demonstration.",
+          "inputs": ["l2"]
+        },
+        {
+          "id": "right-trigger",
+          "label": "Right trigger action",
+          "description": "Illustrative demo action mapped to the right trigger for this demonstration.",
+          "inputs": ["r2"]
+        },
+        {
+          "id": "shoulder-chord",
+          "label": "Shoulder chord",
+          "description": "Illustrative demo combo: highlight both shoulder hotspots together. Not a real game chord.",
+          "inputs": ["l1", "r1"]
+        },
+        {
+          "id": "left-stick-click",
+          "label": "Left stick click",
+          "description": "Illustrative demo action: press the left stick in a demonstration menu.",
+          "inputs": ["l3"]
+        },
+        {
+          "id": "right-stick-click",
+          "label": "Right stick click",
+          "description": "Illustrative demo action: press the right stick in a demonstration menu.",
+          "inputs": ["r3"]
+        }
+      ]
+    }
+  ],
+  "devices": {
+    "dualsense": {
+      "id": "dualsense",
+      "label": "PlayStation 5 DualSense",
+      "short": "DualSense",
+      "platform": "PlayStation 5",
+      "model": "models/dualsense.glb",
+      "mapping": "models/dualsense.json",
+      "mappingMode": "shell",
+      "inputs": {
+        "cross": { "label": "Cross", "glyph": "✕", "hotspot": "A", "group": "Face buttons" },
+        "circle": { "label": "Circle", "glyph": "○", "hotspot": "B", "group": "Face buttons" },
+        "square": { "label": "Square", "glyph": "□", "hotspot": "X", "group": "Face buttons" },
+        "triangle": { "label": "Triangle", "glyph": "△", "hotspot": "Y", "group": "Face buttons" },
+        "dpadUp": { "label": "D-pad up", "glyph": "↑", "hotspot": "UP", "group": "D-pad" },
+        "dpadDown": { "label": "D-pad down", "glyph": "↓", "hotspot": "DOWN", "group": "D-pad" },
+        "dpadLeft": { "label": "D-pad left", "glyph": "←", "hotspot": "LEFT", "group": "D-pad" },
+        "dpadRight": { "label": "D-pad right", "glyph": "→", "hotspot": "RIGHT", "group": "D-pad" },
+        "options": { "label": "Options", "glyph": "≡", "hotspot": "START", "group": "Center" },
+        "create": { "label": "Create", "glyph": "▫", "hotspot": "BACK", "group": "Center" },
+        "ps": { "label": "PS button", "glyph": "PS", "hotspot": "GUIDE", "group": "Center" },
+        "l1": { "label": "L1", "glyph": "L1", "hotspot": "LB", "group": "Shoulder" },
+        "r1": { "label": "R1", "glyph": "R1", "hotspot": "RB", "group": "Shoulder" },
+        "l2": { "label": "L2", "glyph": "L2", "hotspot": "LT", "group": "Trigger" },
+        "r2": { "label": "R2", "glyph": "R2", "hotspot": "RT", "group": "Trigger" },
+        "l3": { "label": "L3 (left stick press)", "glyph": "L3", "hotspot": "LS", "group": "Stick" },
+        "r3": { "label": "R3 (right stick press)", "glyph": "R3", "hotspot": "RS", "group": "Stick" }
+      }
+    }
+  }
+}

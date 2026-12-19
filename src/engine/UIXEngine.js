@@ -187,7 +187,8 @@ export class UIXEngine {
     const educationalContent = await this.learningContentEngine.generate(
       state.gameName,
       state.intent,
-      state.discoveredResources
+      state.discoveredResources,
+      state.gameMetadata
     );
 
     state.educationalContent = educationalContent;

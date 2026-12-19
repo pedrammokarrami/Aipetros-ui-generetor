@@ -1,0 +1,133 @@
+.dx-build-pill {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  z-index: 420;
+  display: grid;
+  gap: 7px;
+  width: min(264px, calc(100vw - 24px));
+  padding: 9px 11px;
+  border: 1px solid color-mix(in srgb, var(--dx-accent, #9feaff) 42%, #ffffff 8%);
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--dx-bg, #06111d) 86%, transparent);
+  color: var(--dx-ink, #eef7ff);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  backdrop-filter: blur(16px) saturate(1.25);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25);
+  pointer-events: none;
+  font-family: var(--dx-body, Barlow, system-ui, sans-serif);
+  transform: translateX(-50%);
+  transition: opacity 0.36s ease, transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dx-build-pill[data-state='complete'] {
+  border-color: color-mix(in srgb, var(--dx-accent, #9feaff) 70%, #ffffff 14%);
+}
+.dx-build-pill.is-leaving {
+  opacity: 0;
+  transform: translate(-50%, 10px) scale(0.97);
+}
+.dx-build-pill-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.dx-build-pill-label {
+  color: var(--dx-muted, #8aa3b5);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.dx-build-pill[data-state='complete'] .dx-build-pill-label {
+  color: var(--dx-accent, #9feaff);
+}
+.dx-build-pill-phase {
+  color: var(--dx-ink, #eef7ff);
+  font-family: var(--dx-display, 'Barlow Condensed', 'Arial Narrow', sans-serif);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+  text-align: right;
+  white-space: nowrap;
+}
+.dx-build-pill-track {
+  display: block;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--dx-ink, #eef7ff) 12%, transparent);
+}
+.dx-build-pill-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--dx-accent, #9feaff), color-mix(in srgb, var(--dx-accent, #9feaff) 55%, #ffffff));
+  transform-origin: left center;
+  transform: scaleX(0.015);
+  transition: transform 0.09s linear;
+}
+
+/* Progressive construction classes for newly generated design profiles. */
+.dx-app.dx-building .dx-section.is-build-pending {
+  position: relative;
+}
+.dx-app.dx-building .dx-section.is-build-pending > * {
+  visibility: hidden !important;
+}
+.dx-app.dx-building .dx-section.is-build-pending::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  background: linear-gradient(
+    108deg,
+    var(--dx-surface) 0 34%,
+    color-mix(in srgb, var(--dx-surface) 70%, var(--dx-ink) 18%) 47%,
+    var(--dx-surface) 61% 100%
+  );
+  background-size: 230% 100%;
+  opacity: 0.86;
+  animation: dx-build-shimmer 1.15s linear infinite;
+  pointer-events: none;
+}
+.dx-app.dx-building .dx-section.is-build-pending::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 14px;
+  width: 42px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--dx-accent);
+  opacity: 0.55;
+  pointer-events: none;
+}
+.dx-app.dx-building .dx-masthead {
+  will-change: opacity, transform;
+}
+.dx-app.dx-build-controls .dx-section,
+.dx-app.dx-build-visuals .dx-section,
+.dx-app.dx-build-settle .dx-section {
+  will-change: opacity, transform;
+}
+.dx-app.dx-build-visuals .dx-section {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--dx-accent) 16%, transparent);
+}
+@keyframes dx-build-shimmer {
+  from { background-position: 130% 0; }
+  to { background-position: -130% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dx-app.dx-building .dx-section.is-build-pending::before {
+    animation: none;
+    background: linear-gradient(180deg, var(--dx-surface), color-mix(in srgb, var(--dx-surface) 80%, var(--dx-line)));
+  }
+  .dx-build-pill,
+  .dx-build-pill.is-leaving {
+    transition-duration: 0.2s;
+  }
+}

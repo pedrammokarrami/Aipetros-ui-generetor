@@ -1,0 +1,12 @@
+Landing page sample video credit
+================================
+File: public/media/landing-sample.mp4
+Source: https://github.com/mdn/shared-assets/tree/main/videos (flower.mp4)
+Original file: https://raw.githubusercontent.com/mdn/shared-assets/main/videos/flower.mp4
+Bytes: 1,128,375 (downloaded unchanged)
+
+Other: MDN shared-assets README states that shared assets must be CC0 or under a
+permissive licence, and points to LICENSE.md for the project's licensing terms.
+This clip is used only as a real local playback source for the landing page's
+video stage. Replace it with your own promotional or product footage before
+publishing the landing page as a public marketing page.

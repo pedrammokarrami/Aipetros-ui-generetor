@@ -15,7 +15,6 @@ export class IntentClassifier {
     const type = RULES.map(([kind, weight, pattern]) => [kind, Math.min(3, [...userRequest.matchAll(pattern)].length) * weight])
       .sort((a, b) => b[1] - a[1]).find(([, score]) => score > 0)?.[0] ?? 'tutorial';
     const topic = userRequest
-      .replace(/\b(?:EA Sports FC(?:\s*\d{2})?|FC\s*25)\b/gi, '')
       .split(gameAnalysis.gameName).join('')
       .replace(/^(how (to|do i)|teach me|show me|what about|tell me)\s+/i, '')
       .replace(/\s+(in|on|for)\s*[?.!]*$/i, '').replace(/[?.!]+$/, '').trim().slice(0, 160) || 'General strategy';
